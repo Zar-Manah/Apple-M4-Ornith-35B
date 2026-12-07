@@ -1,0 +1,11 @@
+build/
+*.o
+Local-Ornith-35B-Apple-M4-Engine
+Apple-M4-Ornith-35B
+ornith-m4
+.DS_Store
+*.gguf
+*.tar.gz
+*.part
+*.fresh
+*.aria2
