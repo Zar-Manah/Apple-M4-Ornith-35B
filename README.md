@@ -40,6 +40,7 @@ Measured head-to-head on identical real multi-turn prompts (`1,519` tokens with 
 
 * **Instant `0.23s` Cold Load & Zero Swap:** Streams `14.91 GB` of sparse experts on demand via `MADV_RANDOM` NVMe `mmap` + async I/O prefetching while warming only the `1.62 GB` active backbone (`--pin-hot` optional for `mlock`).
 * **Zero Metal VRAM Contention:** Leaves unified GPU memory clean instead of fighting macOS windowing and OS caches on 16 GB devices.
+* **Cooler Sustained Thermals on Fanless Apple Silicon:** Unlike Metal/GPU runners that saturate unified GPU cores and memory bandwidth continuously (often heating fanless Apple Silicon systems rapidly even on smaller models), keeping the GPU idle while streaming sparse MoE slices with zero swap avoids sustained GPU power draw and swap-thrashing heat during long sessions *(formal `powermetrics` thermal comparison planned)*.
 * **Fast Multi-Turn Agentic Sessions (`KV + DeltaNet Prefix Cache`):** Caches exact token prefixes across user turns and tool calls in both `--chat` and `--server` (OpenAI-compatible HTTP/SSE), preventing full prompt recomputation.
 * **Lossless `Q6_0` KV + Self-Test:** Compact Flash-GQA `Q6_0` KV cache matching `f16` greedy outputs bit-for-bit, backed by a built-in `--verify-quant` check.
 
